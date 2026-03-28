@@ -9,15 +9,31 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "code-mai.helloWorld",
-        "title": "Hello World"
+        "command": "code-mai.statusCheck",
+        "title": "MAI: Status Check"
+      },
+      {
+        "command": "code-mai.rename",
+        "title": "MAI: Rename"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Code-MAI",
+      "properties": {
+        "code-mai.nickname": {
+          "type": "string",
+          "default": "Developer",
+          "description": "What should MAI call you?"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
