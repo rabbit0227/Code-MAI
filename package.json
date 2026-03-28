@@ -14,6 +14,24 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "code-mai-sidebar",
+          "title": "Code-MAI",
+          "icon": "$(sparkle)"
+        }
+      ]
+    },
+    "views": {
+      "code-mai-sidebar":[
+        {
+          "type": "webview",
+          "id": "code-mai.view",
+          "name": "MAI Status"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "code-mai.statusCheck",
