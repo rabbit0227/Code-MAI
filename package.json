@@ -19,7 +19,7 @@
         {
           "id": "code-mai-sidebar",
           "title": "Code-MAI",
-          "icon": "$(sparkle)"
+          "icon": "media/icon/MAI.svg"
         }
       ]
     },
@@ -28,7 +28,8 @@
         {
           "type": "webview",
           "id": "code-mai.view",
-          "name": "MAI Status"
+          "name": "MAI Status",
+          "icon": "media/icon/MAI.svg"
         }
       ]
     },
