@@ -13,10 +13,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	const config = vscode.workspace.getConfiguration('code-mai');
 		let nickname = config.get<string>('nickname');
-		
-		if (nickname && nickname !== 'Developer') {
-			vscode.window.showInformationMessage(`MAI: Welcome back, ${nickname}! Let's write something clean today.`);
-		}
+	
 
 		if (!nickname || nickname === 'Developer') {
 			const inputName = await vscode.window.showInputBox({
@@ -34,6 +31,18 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	const diagnosticListener = vscode.languages.onDidChangeDiagnostics((e) => {
 		
+		const activeEditor = vscode.window.activeTextEditor;
+		if (!activeEditor) {return;}
+
+		const diagnostics = vscode.languages.getDiagnostics(activeEditor.document.uri);
+		const errorCount = diagnostics.filter(d => d.severity === vscode.DiagnosticSeverity.Error).length;
+		
+		if (errorCount > 0) {
+			sidebarProvider._view?.webview.postMessage({type: 'setError', value: true});
+		}
+		else{
+			sidebarProvider._view?.webview.postMessage({ type: 'setError', value: false});
+		}
 		
 		for (const uri of e.uris) {
 			const diagnostics = vscode.languages.getDiagnostics(uri);
@@ -77,7 +86,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	const sidebarProvider = new SidebarProvider(context.extensionUri);
 	context.subscriptions.push(
-		vscode.window.registerWebviewViewProvider('code-mai-sidebar', sidebarProvider)
+		vscode.window.registerWebviewViewProvider('code-mai.view', sidebarProvider)
 	);
 
 	
