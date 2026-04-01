@@ -29,20 +29,41 @@ export async function activate(context: vscode.ExtensionContext) {
 			}
 		}
 
+	let idleTimer: NodeJS.Timeout | undefined;
 	const diagnosticListener = vscode.languages.onDidChangeDiagnostics((e) => {
 		
 		const activeEditor = vscode.window.activeTextEditor;
-		if (!activeEditor) {return;}
+		if (!activeEditor) return;
 
+		if (idleTimer) {
+			clearTimeout(idleTimer);
+		}
+
+		const content = activeEditor.document.getText().trim();
 		const diagnostics = vscode.languages.getDiagnostics(activeEditor.document.uri);
-		const errorCount = diagnostics.filter(d => d.severity === vscode.DiagnosticSeverity.Error).length;
-		
-		if (errorCount > 0) {
-			sidebarProvider._view?.webview.postMessage({type: 'setError', value: true});
+		const errors = diagnostics.filter(d => d.severity === vscode.DiagnosticSeverity.Error);
+
+		let state = 'idle'; // Default: just watching
+
+		if (errors.length > 0) {
+			state = 'error';
+		} else if (content.length > 0) {
+			state = 'success';
+
+			idleTimer = setTimeout(() => {
+				sidebarProvider._view?.webview.postMessage({ 
+					type: 'updateState', 
+					value: 'idle' 
+				});
+			}, 10000); // 10000ms = 10 seconds
 		}
-		else{
-			sidebarProvider._view?.webview.postMessage({ type: 'setError', value: false});
-		}
+
+		sidebarProvider._view?.webview.postMessage({ 
+			type: 'updateState', 
+			value: state 
+		});
+
+
 		
 		for (const uri of e.uris) {
 			const diagnostics = vscode.languages.getDiagnostics(uri);

@@ -65,16 +65,18 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
 
                 window.addEventListener('message', event => {
                     const message = event.data;
-                    if (message.type === 'setError') {
-                        if (message.value) {
-                            // RED SQUIGGLE MODE
-                            emojiDisplay.innerText = "💢😡";
-                            statusText.innerText = "FIX IT NOW!";
-                        } else {
-                            // FIXED / CLEAN MODE
-                            emojiDisplay.innerText = "👏✨";
-                            statusText.innerText = "Much better.";
-                        }
+                    if (message.type === 'updateState') {
+                        if (message.value === 'error') {
+							emojiDisplay.innerText = "💢😡";
+							statusText.innerText = "FIX IT NOW!";
+						} else if (message.value === 'success') {
+							emojiDisplay.innerText = "👏✨";
+							statusText.innerText = "Much better, ${nickname}.";
+						} else {
+							// IDLE MODE (Empty file)
+							emojiDisplay.innerText = "😴"; 
+							statusText.innerText = "Write something, ${nickname}... I'm bored.";
+						}
                     }
                 });
             </script>
