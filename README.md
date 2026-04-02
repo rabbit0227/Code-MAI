@@ -2,6 +2,8 @@
 
 Code-MAI is a proactive VS Code companion designed to keep developers locked in. Built specifically with **Python DSA** in mind, MAI doesn't just sit there—she watches your diagnostics, roasts your nested loops, and celebrates your "Clutch" moments with confetti and memes.
 
+**Status:** 🚧 Phase 1 Alpha: Gemini API Integration & Python Diagnostics
+
 ## 🚀 Core Features
 
 * **Proactive Roasting:** Intercepts VS Code "red squiggles" to give you instant feedback.
@@ -15,6 +17,12 @@ To run Code-MAI in development mode, you'll need:
 * **VS Code** (1.90.0+)
 * **Python 3.10+** (for real-time code analysis)
 * **Gemini API Key** (Get one at [Google AI Studio](https://aistudio.google.com/))
+
+## 🛠️ Installation (Alpha)
+1. Clone the repo: `git clone https://github.com/your-user/code-mai.git`
+2. Install dependencies: `npm install` and `pip install -r requirements.txt`
+3. Set up your `.env` file with `GEMINI_API_KEY`.
+4. Press `F5` in VS Code to launch the Extension Development Host.
 
 ## ⚙️ Extension Settings
 * `code-mai.enable`: Enable/disable MAI's roasting features.
