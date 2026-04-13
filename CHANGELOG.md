@@ -10,6 +10,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [0.1.0] - 2026-04-02
 ### Added
-- Created the initial Python/Gemini bridge logic.
-- Implemented the first "Hype" notification trigger for Python files.
+- Created the initial Python/Gemini bridge logic bridge.py.
+- Added a requirements.txt
+- added .gitignore
+- 
 - Added `.env` support to keep API keys secure.
